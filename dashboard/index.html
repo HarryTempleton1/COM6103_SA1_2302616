@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Food prices vs general inflation, 2016-2026</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Food prices vs general inflation, 2016&ndash;2026</h1>
+  <p class="sub">Prepared for: council cost-of-living team &nbsp;|&nbsp; Source: Office for National Statistics (ONS) Consumer Price Index (CPI), released 18 Nov 2026 (ONS, 2026c)</p>
+  <nav role="tablist" id="tabs">
+    <button role="tab" data-tab="overview" aria-selected="true">Overview</button>
+    <button role="tab" data-tab="categories" aria-selected="false">Categories (Q1)</button>
+    <button role="tab" data-tab="after" aria-selected="false">After 2021 (Q2)</button>
+    <button role="tab" data-tab="groups" aria-selected="false">Essentials vs other (Q3)</button>
+    <button role="tab" data-tab="legal" aria-selected="false">Legal, ethics &amp; equality</button>
+    <button role="tab" data-tab="methods" aria-selected="false">Methods &amp; sources</button>
+  </nav>
+</header>
+<main>
+<p id="err" class="warn" hidden>ECharts could not load. Put echarts.min.js in the lib/ folder (see README.md).</p>
+
+<section id="overview" class="panel">
+  <div class="box"><b>Questions this answers</b>
+    <ol><li>Q1. How much have food prices risen since January 2016, overall and by category, in cash terms and after general inflation?</li>
+    <li>Q2. Did food price growth change after September 2021?</li>
+    <li>Q3. Did essential foods rise faster than other food?</li></ol></div>
+  <div class="kpis" id="kpis"></div>
+  <div class="controls"><label class="switch"><input type="checkbox" id="realToggle"> Show in real terms (food relative to general inflation)</label></div>
+  <div id="c-overview" class="chart"></div>
+  <p class="note">Key finding: The rate of inflation for food increased sharply between 2021-09 and 2023-12 but began to slow after that.</p>
+  <p class="note">The &pound;100 figure is illustrative: it assumes the same shopping basket as 2016.</p>
+</section>
+
+<section id="categories" class="panel" hidden>
+  <div class="split">
+    <fieldset class="picker"><legend>Categories</legend><div id="catPicker"></div></fieldset>
+    <div class="grow"><div id="c-cats" class="chart"></div></div>
+  </div>
+  <div id="c-catbar" class="chart short"></div>
+  <div class="scroll" id="q1table"></div>
+  <p>Q1. How much have food prices risen since Jan 2016?</p>
+  <p class="note">Oils and fats showed the most significant increases but are still a small part of the overall basket.</p>
+  <p class="note">Click a bar to show or hide a category. The real-terms switch on the Overview tab applies here too.</p>
+</section>
+
+<section id="after" class="panel" hidden>
+  <div id="c-yoy" class="chart"></div>
+  <div id="c-q2bar" class="chart short"></div>
+  <div class="scroll" id="q2table"></div>
+  <p>Q2. Did monthly food price growth change after Sep 2021?</p>
+  <p class="note">Prices in one month tend to resemble the month before, so a standard test looks more certain than it should. I resampled blocks of six months to get a fairer margin of error, and repeated the test with five different start dates.</p>
+  <p class="note">Yes. Average monthly food price growth rose from about 0.09% to 0.53% after Sep 2021 (about 1% to 6.5% a year). The 95% interval (0.14 to 0.78 points a month) stays above zero for every start date I tried.</p>
+</section>
+
+<section id="groups" class="panel" hidden>
+  <div id="c-q3" class="chart"></div>
+  <div class="scroll" id="q3table"></div>
+  <p>Q3. Did essentials rise faster than other food?</p>
+  <p class="note"><b>Essentials</b> = bread &amp; cereals, milk/cheese/eggs, oils &amp; fats, vegetables. <b>Other</b> = meat, fruit, sugar &amp; confectionery. Each group is a simple average (equal weights). The grouping is my judgement, not an official definition.</p>
+  <p class="note">No clear difference. Essential foods rose slightly faster on average (about 0.07 points a month), but the 95% interval (−0.09 to 0.23) includes zero, including after Sep 2021. Essentials ended about 10 points higher in real terms, but without oils and fats the gap nearly disappears, so this result rests on one small category.</p>
+</section>
+
+<section id="legal" class="panel prose" hidden>
+  <h2>Legal, ethical, equality and diversity review</h2>
+  <div class="scroll"><table>
+    <thead><tr><th>Issue</th><th>What applies</th><th>How I dealt with it</th></tr></thead>
+    <tbody>
+      <tr><td>Licence and attribution</td><td>ONS data is published under the Open Government Licence v3.0 (The National Archives, n.d.), which allows reuse with attribution.</td><td>Source, release date and licence are stated in the header, footer and references.</td></tr>
+      <tr><td>Personal data (UK GDPR)</td><td>The data are national price indices. They describe goods, not people.</td><td>I checked every variable: no names, locations or household records. UK GDPR is not engaged.</td></tr>
+      <tr><td>Ethical approval</td><td>No human participants and no sensitive data.</td><td>Faculty ethics approval was not needed.</td></tr>
+      <tr><td>Accuracy and misleading charts</td><td>Index charts can mislead through cherry-picked dates, truncated axes or ignoring inflation.</td><td>Full period shown, real-terms view provided, uncertainty intervals reported, and results tested against five break dates.</td></tr>
+      <tr><td>Who is left out</td><td>These are UK-wide averages from a typical-spending basket. They do not show regions, income groups, household types or shop types (discounters, markets, corner shops).</td><td>Stated as a limit. I make no claim about any particular household. </td></tr>
+      <tr><td>Equality and diversity</td><td>Lower-income households spend a larger share of their budget on food, so food inflation can affect them more (Department for Environment, Food &amp; Rural Affairs [Defra], 2018).</td><td>Q3 compares essential and other food as one way to explore this, with the limit that average prices cannot show household differences.</td></tr>
+      <tr><td>Bias and representation</td><td>Which foods count as essential is a judgement, and groups use equal weights rather than spending weights (CPI weights are explained in ONS, 2026b).</td><td>Sensitivity check with oils &amp; fats removed; weights discussed as a limitation.</td></tr>
+    </tbody></table></div>
+</section>
+
+<section id="methods" class="panel prose" hidden>
+  <h2>Questions and success criteria</h2>
+  <div class="scroll"><table>
+    <thead><tr><th>Question</th><th>Data needed</th><th>Technique and why</th><th>Success looks like</th></tr></thead>
+    <tbody>
+      <tr><td>Q1. How much have food prices risen since Jan 2016?</td><td>Monthly CPI for food and 7 food categories; all-items CPI.</td><td>Index numbers rebased to Jan 2016 = 100; real terms = category &divide; all-items CPI (ONS, 2026a, 2026b).</td><td>Every figure traceable to the data; nominal and real rises for each category.</td></tr>
+      <tr><td>Q2. Did monthly food price growth change after Sep 2021?</td><td>Monthly food index.</td><td>Welch t-test (Welch, 1947) and Mann-Whitney, plus block bootstrap interval (K&uuml;nsch, 1989) because months are autocorrelated.</td><td>Estimated difference with a 95% interval that holds across break dates.</td></tr>
+      <tr><td>Q3. Did essentials rise faster than other food?</td><td>Monthly indices for 7 categories.</td><td>Gap in average monthly growth, block bootstrap interval; sensitivity check without oils &amp; fats.</td><td>Estimated gap with a 95% interval, reported honestly even if it includes zero.</td></tr>
+    </tbody></table></div>
+  <h2>Data cleaning log</h2>
+  <ol>
+    <li>Downloaded eight ONS series (food, seven categories) plus all-items CPI (ONS, 2026a, 2026c); recorded release date and download date.</li>
+    <li>Kept only monthly rows from each CSV (annual and quarterly rows dropped).</li>
+    <li>Converted labels like &ldquo;2016 JAN&rdquo; to dates and values to numbers.</li>
+    <li>Trimmed to Jan 2016&ndash;Oct 2026 (130 months), keeping 2015 only to calculate 12-month changes. No missing values were found.</li>
+    <li>Rebased all series to Jan 2016 = 100 and built real-terms indices. </li>
+  </ol>
+  <h2>Techniques considered and rejected</h2>
+  <ul>
+    <li>Plain before/after t-test alone: rejected because it assumes independent months and the data are autocorrelated.</li>
+    <li>CPIH instead of CPI: rejected because it includes owner-occupier housing costs, which are unrelated to food (ONS, 2026b).</li>
+    <li>&pound; prices of individual items: rejected because of shrinkflation, substitution and discontinued series; indices are the official measure.</li>
+    <li>Spending-weighted groups: not used because of time constraints; equal weights are a stated limitation.</li>
+  </ul>
+  <h2>Limitations</h2>
+  <ul><li>An index is relative change, not a price in &pound;.</li><li>National averages hide regional and household differences.</li><li>The break date and the &lsquo;essentials&rsquo; grouping are choices.</li></ul>
+  <h2>References (APA)</h2>
+  <ul>
+    <li>Department for Environment, Food &amp; Rural Affairs. (2018). <i>Family food 2016/17: Expenditure</i>. GOV.UK. https://www.gov.uk/government/statistics/family-food-201617/expenditure</li>
+    <li>K&uuml;nsch, H. R. (1989). The jackknife and the bootstrap for general stationary observations. <i>The Annals of Statistics, 17</i>(3), 1217&ndash;1241. https://doi.org/10.1214/aos/1176347265</li>
+    <li>The National Archives. (n.d.). <i>Open Government Licence for public sector information</i> (Version 3.0). https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/</li>
+    <li>Office for National Statistics. (2026a). <i>Consumer price inflation, detailed reference tables</i> [Data set]. https://www.ons.gov.uk/economy/inflationandpriceindices/datasets/consumerpriceinflation/current</li>
+    <li>Office for National Statistics. (2026b). <i>Consumer prices indices technical guidance</i>. https://www.ons.gov.uk/economy/inflationandpriceindices/methodologies/consumerpricesindicestechnicalguidance</li>
+    <li>Office for National Statistics. (2026c). <i>CPI INDEX 01: Food and non-alcoholic beverages 2015=100</i> (Series D7BU) [Data set]. https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7bu/mm23</li>
+    <li>Welch, B. L. (1947). The generalization of &ldquo;Student&rsquo;s&rdquo; problem when several different population variances are involved. <i>Biometrika, 34</i>(1&ndash;2), 28&ndash;35. https://doi.org/10.1093/biomet/34.1-2.28</li>
+    <li>[Add the remaining references, in alphabetical order: Data Protection Act 2018; Efron &amp; Tibshirani (1993); Equality Act 2010; ICO; Li et al. (2018); Mann &amp; Whitney (1947); McKinney (2010); ONS (2026d) Family spending; Tufte (2001); Virtanen et al. (2020); Wilke (2019). Then delete this line.]</li>
+  </ul>
+  <p>Github Link: </p>
+</section>
+</main>
+<footer>Source: Office for National Statistics (2026c), CPI index series (MM23), release 18 Nov 2026. Contains public sector information licensed under the Open Government Licence v3.0 (The National Archives, n.d.).</footer>
+
+<script src="data/data.js"></script>
+<script src="lib/echarts.min.js"></script>
+<script>
+(function(){
+  function go(){var s=document.createElement('script');s.src='app.js';document.body.appendChild(s);}
+  if(window.echarts){go();return;}
+  var c=document.createElement('script');
+  c.src='https://cdn.jsdelivr.net/npm/echarts@5.5.1/dist/echarts.min.js';
+  c.onload=go; c.onerror=function(){document.getElementById('err').hidden=false;};
+  document.body.appendChild(c);
+})();
+</script>
+</body>
+</html>
